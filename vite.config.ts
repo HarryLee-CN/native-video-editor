@@ -2,7 +2,8 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/native-video-editor/' : '/',
   plugins: [vue()],
   resolve: {
     alias: {
@@ -18,4 +19,4 @@ export default defineConfig({
       }
     }
   }
-})
+}))
